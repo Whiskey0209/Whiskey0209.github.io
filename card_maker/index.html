@@ -26,12 +26,36 @@
         -webkit-backdrop-filter: blur(20px);
         border: 1px solid rgba(255, 255, 255, 0.1);
       }
+      /* 卡牌区按卡牌实际高度排版,避免被下方信息面板遮挡 */
+      #root header + div + div, #root .perspective-container { flex: none; }
+      #root .perspective-container { margin: 0 0 12px; flex-direction: column; }
+      #root .perspective-container > div:first-child { height: auto; aspect-ratio: 2.5 / 3.5; margin: 14px 0; }
+      #root .perspective-container > div:last-child { position: static; }
+      #root .perspective-container .aspect-square { aspect-ratio: 5 / 4; flex: none; }
+      #root .max-w-sm { height: auto; }
+      #tip { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 9999; width: max-content; max-width: calc(100% - 32px); padding: 10px 16px; border-radius: 12px; background: #fff; color: #111; font-size: 13px; text-align: center; pointer-events: none; opacity: 0; transition: opacity .2s; }
+      #tip.on { opacity: 1; }
     </style>
   <link rel="icon" href="data:,">
   <script type="module" crossorigin src="/card_maker/assets/index-DzTzZhAf.js"></script>
 </head>
   <body>
     <div id="root"></div>
-<div style="position:fixed;left:8px;top:4px;z-index:9999;font:11px/1.6 sans-serif;color:#fff;background:rgba(0,0,0,.65);padding:1px 8px;border-radius:8px;pointer-events:none">在线演示版:未接入 AI 接口,AI 功能不可用</div>
+<div style="position:fixed;left:8px;top:4px;z-index:9999;font:11px/1.6 sans-serif;color:#fff;background:rgba(0,0,0,.65);padding:1px 8px;border-radius:8px;pointer-events:none">在线演示版:未接入 AI 接口,召唤只给内置备用卡</div>
+<div id="tip" role="status"></div>
+<script>
+(function(){
+  var tip=document.getElementById('tip'),timer;
+  function show(text){tip.textContent=text;tip.className='on';clearTimeout(timer);timer=setTimeout(function(){tip.className=''},3200)}
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;
+    if(/battle/i.test(b.textContent))show('演示版暂未开放对战');
+    else if(b.closest('header')&&!b.title)show('未接入 AI,已加入内置备用卡 Glitch Fox');
+  },true);
+  document.addEventListener('change',function(e){
+    if(e.target.type==='file'&&e.target.files.length)show('未接入 AI,不识别照片:照片只在本机显示,数值用内置备用卡');
+  },true);
+})();
+</script>
 </body>
 </html>
