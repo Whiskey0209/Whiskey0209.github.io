@@ -14,6 +14,7 @@ h1{font:700 clamp(76px,11vw,148px)/1.12 var(--serif);letter-spacing:-.02em;posit
 h1::after{content:"";position:absolute;left:8%;right:0;bottom:4px;height:9px;background:var(--hot);border-radius:50%;transform:rotate(-2deg)}
 .role{font:700 24px var(--serif);margin-top:18px}.desc{color:var(--mute);max-width:430px;margin-top:4px}
 .actions{display:flex;gap:18px;flex-wrap:wrap}
+.hero .actions{margin-top:24px}
 .stage{position:relative}.stage svg{display:block;width:100%}
 .note{position:absolute;font:19px/1.45 var(--hand);transform:rotate(-6deg)}
 .scroll{font:11px ui-monospace,Menlo,monospace;letter-spacing:.14em;color:var(--mute);text-align:center;padding-bottom:18px}
