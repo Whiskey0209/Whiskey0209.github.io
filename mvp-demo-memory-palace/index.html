@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI记忆宫殿 MVP 原型演示</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Cytoscape & Dagre -->
+  <script src="https://unpkg.com/cytoscape@3.26.0/dist/cytoscape.min.js"></script>
+  <script src="https://unpkg.com/dagre@0.8.5/dist/dagre.min.js"></script>
+  <script src="https://unpkg.com/cytoscape-dagre@2.5.0/cytoscape-dagre.js"></script>
+  <!-- PDF.js -->
+  <script src="https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+<link rel="icon" href="data:,">
+</head>
+<body>
+  <header class="app-header">
+    <h1>AI记忆宫殿 - MVP 原型</h1>
+    <div class="controls">
+      <label>
+        学科选择：
+        <select id="subjectSelect">
+          <option value="politics">考研政治 · 马哲</option>
+          <option value="custom">我的笔记/PDF</option>
+        </select>
+      </label>
+      <label class="file-label">
+        上传笔记/PDF：
+        <input type="file" id="fileInput" accept=".pdf,.txt,.md" />
+      </label>
+      <button id="loadGraphBtn">加载图谱</button>
+      <button id="micBtn" class="icon-btn" aria-label="麦克风" title="点击申请麦克风权限并开始语音输入">🎙️</button>
+      <button id="startReciteBtn">开始背诵</button>
+      <button id="stopReciteBtn">停止背诵</button>
+      <button id="evaluateBtn">评估与标注</button>
+      <button id="aiReciteBtn" title="由AI自动生成一版复述并进行评估">AI复述</button>
+      <span id="asrStatus" class="asr-status">ASR状态：检测中...</span>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <section class="graph-section">
+      <div id="cy" aria-label="知识图谱可视化"></div>
+    </section>
+    <aside class="panel-section">
+      <div class="panel">
+        <h2>复述输入（语音实时转写 / 手动输入）</h2>
+        <textarea id="transcript" placeholder="点击“开始背诵”或在此粘贴你的复述文本..."></textarea>
+        <div class="hint">如果你的浏览器不支持语音识别，请直接在此粘贴或输入复述文本。</div>
+      </div>
+
+      <div class="panel">
+        <h2>反馈状态图例</h2>
+        <ul class="legend">
+          <li><span class="dot dot-green"></span>掌握良好（Green）</li>
+          <li><span class="dot dot-yellow"></span>理解不充分（Yellow）</li>
+          <li><span class="dot dot-red"></span>表述不准确（Red）</li>
+          <li><span class="dot dot-grey"></span>遗漏（Grey）</li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <h2>学习仪表盘（示例指标）</h2>
+        <div class="metrics">
+          <div>词速：<span id="wpm">-</span> WPM</div>
+          <div>填充词占比：<span id="fillerRatio">-</span></div>
+          <div>节点掌握：<span id="statusStats">-</span></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>解析与提示</h2>
+        <div id="tips" class="tips"></div>
+      </div>
+
+      <div class="panel">
+        <h2>问题清单（可点击定位）</h2>
+        <div id="problemList" class="problem-list"></div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="app-footer">
+    <div>原型用途：演示第一阶段（MVP）核心闭环——知识图谱可视化、语音复述、语义匹配与标红反馈，以及从笔记/PDF生成个性化图谱的能力（原型级近似）。</div>
+  </footer>
+
+  <script>
+    // 配置 PDF.js worker（CDN）
+    if (window['pdfjsLib']) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+    }
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>

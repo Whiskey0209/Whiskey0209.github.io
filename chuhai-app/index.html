@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#05070b">
+  <title>数字员工 · 出海工作台</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="cockpit.css">
+  <link rel="stylesheet" href="rooms.css">
+  <link rel="stylesheet" href="production.css">
+  <style>#replay-toggle,#studio-ref,#replay-research,[data-ref-sample]{display:none!important}</style>
+</head>
+<body>
+  <a class="skip-link" href="#content">跳到工作区</a>
+  <header class="workbench-bar">
+    <a class="wordmark" href="./" aria-label="数字员工工作台首页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"><path d="M2 17h19l-4 4H7zM5 14h6V3l-6 11zM15 6v8h5z"/></svg>船长工作台</a>
+    <nav id="stage-nav" aria-label="工作区"></nav>
+    <div class="project-select"><select id="projects" aria-label="切换项目"></select><button id="new-project" type="button" aria-label="新建项目" title="新建项目">＋</button></div>
+    <span id="connection">连接中</span>
+    <button class="operate" type="button" data-action="stage" data-stage="runs">▶ 运行工作流</button>
+    <button id="fullscreen" class="tool-button" title="全屏看板" aria-label="全屏看板" type="button"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M2 6V2H6M10 2H14V6M2 10V14H6M10 14H14V10"/></svg></button>
+  </header>
+  <main id="content" tabindex="-1">
+    <div id="workspace" class="workspace" aria-busy="true"><div class="loading-region" role="status">正在连接本机工作台…</div></div>
+  </main>
+  <dialog id="inspector" aria-label="节点详情"></dialog>
+  <dialog id="project-dialog" aria-labelledby="project-dialog-title">
+    <form id="project-form">
+      <div class="dialog-title">
+        <h2 id="project-dialog-title">新建项目</h2>
+        <button type="button" class="icon-button" data-action="close-dialog" aria-label="关闭">×</button>
+      </div>
+      <div class="form-grid">
+        <label class="wide">项目名称<input name="name" required maxlength="100" placeholder="例如 夏季随行杯"></label>
+        <label class="wide">商品或品类<input name="product" required maxlength="160" placeholder="例如 便携保温杯"></label>
+        <label>目标市场<input name="market" required maxlength="80" value="美国"></label>
+        <label>发布平台<input name="platform" required maxlength="80" value="TikTok"></label>
+        <label class="wide">内容语言<input name="language" required maxlength="80" value="英语"></label>
+        <label class="wide">商品简报<textarea name="brief" rows="4" maxlength="8000" placeholder="填入已核实的卖点、使用场景、禁用表述和参考链接"></textarea></label>
+      </div>
+      <p class="form-error" role="alert" hidden></p>
+      <div class="actions end">
+        <button class="button" type="button" data-action="close-dialog">取消</button>
+        <button class="button primary" type="submit">创建项目</button>
+      </div>
+    </form>
+  </dialog>
+  <div id="notification" class="notification" role="status" aria-live="polite" hidden></div>
+  <script src="demo-data.js"></script><script src="demo.js"></script><script type="module" src="app.js"></script>
+  <div style="position:fixed;left:50%;transform:translateX(-50%);top:0;white-space:nowrap;z-index:9999;font:11px/1.6 sans-serif;color:#fff;background:rgba(0,0,0,.7);padding:1px 8px;border-radius:8px;pointer-events:none">在线演示 · 示例数据 · 只读</div>
+</body>
+</html>

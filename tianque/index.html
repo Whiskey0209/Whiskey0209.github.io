@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>天阙行 · 云海飞瀑</title>
+<link rel="preload" href="realm.wasm.bin" as="fetch" crossorigin>
+<link rel="preload" href="first.bin" as="fetch" crossorigin>
+<link rel="preload" href="scene.json" as="fetch" crossorigin>
+<meta name="description" content="骑龙穿云、登舟听瀑，自由漫游天阙五境。建议使用支持 WebGPU 的桌面浏览器。">
+<meta property="og:title" content="天阙行 · 云海飞瀑">
+<meta property="og:description" content="入山漫游，或随镜头巡游五境。请用支持 WebGPU 的电脑浏览器打开。">
+<meta property="og:image" content="https://whiskey0209.github.io/tianque/cover.webp">
+<meta property="og:url" content="https://whiskey0209.github.io/tianque/">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game" aria-label="天阙行三维山谷"></canvas>
+<header id="hud" hidden>
+  <div id="location"><img src="mark.svg" alt=""><div><h2 id="site"></h2><small id="mode"></small></div></div>
+  <nav>
+    <button data-key="m"><kbd>M</kbd>舆图</button>
+    <button data-key="h"><kbd>H</kbd>按键</button>
+    <button id="mute" data-key="n" aria-label="全部声音" title="静音或恢复 N"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="waves" d="M15 9q3 3 0 6m3-9q6 6 0 12"/><path class="slash" d="m16 9 6 6m0-6-6 6"/></svg></button>
+    <button id="expand" title="全屏" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
+  </nav>
+  <div id="stats" hidden></div>
+  <footer><div id="tips"></div><div id="places"></div></footer>
+  <div id="stream" hidden><span class="spinner" aria-hidden="true"></span><span id="stream-text"></span></div>
+  <div id="stick"><i></i></div>
+  <aside><button data-key="f">飞</button><button data-key="c">镜</button><button data-hold="e">升</button><button data-hold="q">降</button></aside>
+</header>
+<div id="reticle" hidden></div><div id="toast" hidden></div>
+<section id="overlay" hidden>
+  <article>
+    <div class="head"><h2 id="panelTitle"></h2><button data-key="Escape">返回 <kbd>Esc</kbd></button></div>
+    <div id="map" hidden>
+      <div class="plate"><svg viewBox="0 0 1600 1024" aria-label="山径与所在位置">
+        <polyline id="route"/><g id="pin"><path d="M0 0 -22 -48 22 -48Z"/><circle r="10"/></g>
+      </svg></div>
+      <div class="options"><button data-key="0">高空俯瞰</button><button data-key="west">西津码头</button><button data-key="east">东渡码头</button></div>
+    </div>
+    <div id="help" hidden>
+      <div class="guide">
+        <p><kbd>W A S D</kbd>移动与转舵</p><p><kbd>拖动 / 滚轮</kbd>环顾与变焦</p>
+        <p><kbd>Shift</kbd>快走 · 外景拖动环绕</p><p><kbd>F　E / Q</kbd>飞行或着陆 · 升降</p>
+        <p><kbd>J</kbd>沿山径行走或停下</p><p><kbd>G / B</kbd>骑龙 · 登舟或靠岸</p>
+        <p><kbd>1 – 5　0</kbd>五境传送 · 俯瞰</p><p><kbd>R</kbd>回到当前起点</p>
+        <p><kbd>C</kbd>切换载具与巡游机位</p><p><kbd>空格</kbd>悬停 · 停舟 · 暂停巡游</p>
+        <p><kbd>右键 / X</kbd>按住瞄准，松开引雷</p><p><kbd>P</kbd>五境巡游或接管</p>
+        <p><kbd>M　Esc</kbd>舆图 · 暂停或返回</p><p><kbd>V / I</kbd>界面 · 帧率与坐标</p>
+        <p><kbd>K</kbd>高清留影 · Esc 取消</p><p><kbd>N</kbd>环境声音开关</p>
+      </div>
+      <div class="options"><button data-key="t" id="quality"></button><button data-key="n" id="sound"></button></div>
+    </div>
+    <div id="pause" class="options" hidden><button data-key="Escape">继续游览</button><button data-key="r">返回起点</button></div>
+  </article>
+</section>
+<main id="intro">
+  <div class="logo"><img src="mark.svg" alt=""><span>云 海 飞 瀑</span></div>
+  <div id="entry">
+    <h1>天阙行<span>五境</span></h1>
+    <div class="choices"><button id="ride" disabled>乘龙入云</button><button id="play" disabled>入山漫游</button><button id="tour" disabled>五境巡游</button></div>
+    <div id="load"><div id="line"></div></div>
+    <p id="message" role="status">正在准备山河…</p>
+    <p id="waiting" role="status" aria-live="polite"><span class="spinner" aria-hidden="true"></span><span id="waiting-text">正在等待资源加载，请稍候…</span><span id="waiting-detail"></span></p>
+  </div>
+  <a id="routeMode" hidden></a>
+  <small class="platform">WEBGPU　/　网页试玩</small>
+</main>
+<script type="module" src="main.mjs"></script>
+</body></html>
