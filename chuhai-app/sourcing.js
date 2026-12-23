@@ -27,7 +27,7 @@ export function sourcingMarkup({state,escape:e}){
     <div class="machine-line"><span>INPUT QUALITY　 ${a.checks.filter(v=>v.passed).length} / ${a.checks.length}</span><span>MIN SCORE 　${f.settings.threshold.toFixed(2)}　 |　 LOCAL PROJECT</span></div>
    </section>
    <section class="source-copy">
-    <small>CAPTAIN　 /　 GLOBAL SOURCING</small>
+    <small>KAI WORKBENCH　 /　 GLOBAL SOURCING</small>
     <div><b><i></i> 全球选品专家</b>
     <h1>把全球好货，<br>带到<em>眼前。</em></h1><p>发现商品，拆解表达，验证机会。</p>
     <button class="source-cta" data-action="stage" data-stage="archive"><small>开始你的下一次选品</small>全球选品智能体 <span>↗</span></button>

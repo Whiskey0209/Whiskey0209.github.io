@@ -1,7 +1,7 @@
 import {batchButton,captureBanner} from './intake.js';
 export function archiveMarkup({state,escape:e,formatDate}){
- return `<section class="light-archive"><header><button data-action="stage" data-stage="sourcing">← 全球选品专家</button><b>QUANSE AI　/　选品研究</b>
- <button data-action="new-project">＋ 新建项目</button></header><div><p>项目档案　/　PROJECT ARCHIVE</p><div class="archive-grid">
+ return `<section class="light-archive" data-theme="kai-light"><header><button data-action="stage" data-stage="sourcing"><i data-lucide="arrow-left" class="kai-ico"></i> 全球选品专家</button><b class="kai-light-brand"><i data-lucide="sparkles" class="kai-ico"></i> 凯学长工作台　/　选品研究</b>
+ <button data-action="new-project"><i data-lucide="plus" class="kai-ico"></i> 新建项目</button></header><div><p>项目档案　/　PROJECT ARCHIVE</p><div class="archive-grid">
  ${state.projects.map(p=>`<button class="archive-card" data-open-project="${e(p.id)}"><h2>${e(p.product)} <span>↗</span></h2>
  <p>${e(p.market)}　 ·　 ${e(p.platform)}</p><b>${e(p.name)}</b><small>${e(p.language)}　　　更新于 ${e(formatDate(p.updated_at))}</small></button>`).join('')}
  </div></div></section>`;
@@ -37,9 +37,9 @@ export function researchMarkup({state,escape:e,formatDate,safeUrl}){
     <div class="sample-actions"><button data-sample="${a.id}">标注</button><button data-include="${a.id}">${a.selected?'排除样本':'重新入选'}</button></div>
    </article>`;
  }
- return `<section class="light-archive research"><header><div><button data-action="stage" data-stage="archive">←</button> <strong>${e(p.product)}</strong> <b class="project-stamp">${e(p.market)}　${e(p.platform)}</b> <small>${p.id.slice(0,8)}</small></div>
-   <div><button data-action="edit-project">编辑项目</button><button data-action="stage" data-stage="plan">选题与分析</button>${batchButton('samples','批量导入')}<button data-action="stage" data-stage="assets">＋ 归档素材</button></div></header>
-  <div class="research-body"><aside class="research-side"><button data-filter-kind="all" class="${show==='all'?'on':''}" title="全部素材">▦</button><button data-filter-kind="video" class="${show==='video'?'on':''}" title="视频样本">▶</button><button data-filter-kind="selected" class="${show==='selected'?'on':''}" title="入选样本">☆</button><button data-filter-kind="excluded" class="${show==='excluded'?'on':''}" title="已排除">⊘</button></aside>
+ return `<section class="light-archive research" data-theme="kai-light"><header><div><button data-action="stage" data-stage="archive" aria-label="返回项目档案"><i data-lucide="arrow-left" class="kai-ico"></i></button> <strong>${e(p.product)}</strong> <b class="project-stamp">${e(p.market)}　${e(p.platform)}</b> <small>${p.id.slice(0,8)}</small></div>
+   <div><button data-action="edit-project"><i data-lucide="sliders-horizontal" class="kai-ico"></i> 编辑项目</button><button data-action="stage" data-stage="plan"><i data-lucide="lightbulb" class="kai-ico"></i> 选题与分析</button>${batchButton('samples','批量导入')}<button data-action="stage" data-stage="assets"><i data-lucide="plus" class="kai-ico"></i> 归档素材</button></div></header>
+  <div class="research-body"><aside class="research-side"><button data-filter-kind="all" class="${show==='all'?'on':''}" title="全部素材" aria-label="全部素材"><i data-lucide="layout-grid" class="kai-ico-md"></i></button><button data-filter-kind="video" class="${show==='video'?'on':''}" title="视频样本" aria-label="视频样本"><i data-lucide="play-circle" class="kai-ico-md"></i></button><button data-filter-kind="selected" class="${show==='selected'?'on':''}" title="入选样本" aria-label="入选样本"><i data-lucide="star" class="kai-ico-md"></i></button><button data-filter-kind="excluded" class="${show==='excluded'?'on':''}" title="已排除" aria-label="已排除"><i data-lucide="eye-off" class="kai-ico-md"></i></button></aside>
   <div class="keyword-column">
    <div class="channel-row"><select id="channel-filter" aria-label="筛选平台"><option value="">全部平台</option>${channels.map(x=>`<option ${x===channel?'selected':''}>${e(x)}</option>`).join('')}</select>
     <small>${e(p.market)}　 ·　 ${e(p.language)}</small></div>

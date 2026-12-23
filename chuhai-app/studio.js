@@ -61,10 +61,10 @@ export function studioMarkup(ctx){
    ${i?'<i class="socket left"></i>':''}${i<8?'<i class="socket right"></i>':''}
   </button>`;
  };
- return `<section class="studio"><header class="studio-banner"><div> <small>CAPTAIN STUDIO　/　04</small><strong>爆款内容生产</strong></div><h1>船长爆款创作仓库</h1><button data-action="stage" data-stage="office">返回办公室 ↗</button></header>
- <div class="studio-tabs"><button data-action="stage" data-stage="assets">▧　商品素材库</button><button class="chosen" data-action="stage" data-stage="studio">⌘　选题创作工作流　01</button>
- <button data-action="stage" data-stage="library">▷　成品集　${ref?12:d.jobs.filter(j=>j.archived).length}</button>
- <button id="studio-ref">${ref?'返回实时项目':'录屏复演'}</button></div>
+ return `<section class="studio"><header class="studio-banner"><div> <small>KAI STUDIO　/　04</small><strong>爆款内容生产</strong></div><h1>凯学长爆款创作仓库</h1><button data-action="stage" data-stage="office"><i data-lucide="arrow-up-left" class="kai-ico"></i> 返回办公室</button></header>
+ <div class="studio-tabs"><button data-action="stage" data-stage="assets"><i data-lucide="folder-open" class="kai-ico"></i> 商品素材库</button><button class="chosen" data-action="stage" data-stage="studio"><i data-lucide="git-branch" class="kai-ico"></i> 选题创作工作流　01</button>
+ <button data-action="stage" data-stage="library"><i data-lucide="film" class="kai-ico"></i> 成品集 <span class="badge badge-xs kai-tab-count">${ref?12:d.jobs.filter(j=>j.archived).length}</span></button>
+ <button id="studio-ref"><i data-lucide="tv" class="kai-ico"></i> ${ref?'返回实时项目':'录屏复演'}</button></div>
  <div class="studio-panel"><div class="studio-title"><div><small>${ref?'录屏复演　/　01:09–01:14　素材仅作画面对照':e(d.project.product)+'　/　'+e(c.style)}</small><h2>从白底图，到成果汇报。</h2></div>
  <div><button data-zoom="-1">−</button><span id="studio-zoom">100%</span><button data-zoom="1">＋</button><button data-zoom="0">适配画布</button></div></div>
  <div class="studio-actions">${ref?'':'<button data-action="stage" data-stage="editor">A/B 剪辑与配音</button>'}<button data-picture>参考图生成</button><button data-action="stage" data-stage="settings">参数设置</button><button data-action="stage" data-stage="languages">多语言</button><button data-action="stage" data-stage="runs">运行批次 ↗</button></div>

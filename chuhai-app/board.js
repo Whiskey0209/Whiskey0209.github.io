@@ -121,11 +121,19 @@ function replayData(t){
   if(t>=6){rows[12][0][1]=14;rows[12][1][1]=13;rows[12][2][1]=27;}
   return {rows,heads,nodeIndex,running:true,stats:['4,560',na,na,na,na,na,na]};
 }
-const kpis=['内容产出','在线账号','今日发布','今日曝光','累计询盘','累计成交','投入成本'];
+const kpis=[
+  ['内容产出','layers','#f0d878'],
+  ['在线账号','users','#5eead4'],
+  ['今日发布','send','#7dd3fc'],
+  ['今日曝光','eye','#a78bfa'],
+  ['累计询盘','message-circle','#fb923c'],
+  ['累计成交','badge-dollar-sign','#4ade80'],
+  ['投入成本','wallet','#fb7185']
+];
 export function boardMarkup(){
   const node=(entry,i)=>`<button type="button" class="node ${entry[3]}" data-node="${i}" aria-label="${entry[1]}"><span class="node-head"><strong></strong><b></b></span>${[0,1,2].map(()=>`<span class="nrow"><span></span><i><em></em></i><b></b></span>`).join('')}</button>`;
   return `<section class="dispatch">
-    <div class="kpis">${kpis.map(name=>`<div><span>${name}</span><strong>—</strong></div>`).join('')}</div>
+    <div class="kpis">${kpis.map(([name,icon,tone])=>`<div style="--kpi-tone:${tone}"><span><i data-lucide="${icon}" class="kai-ico-sm"></i>${name}</span><strong>—</strong></div>`).join('')}</div>
     <div class="board-scroll"><div class="graph"><canvas class="wires" aria-hidden="true"></canvas><div class="bus" aria-hidden="true"></div>
       ${[0,1,2,3].map(i=>`<div class="column col-${i}">${names.slice(i*5,i*5+5).map((n,j)=>node(n,i*5+j)).join('')}</div>`).join('')}
     </div></div>

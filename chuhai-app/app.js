@@ -2,6 +2,7 @@ import {pickup} from './intake.js';
 const hasBatch=pickup();
 import {boardMarkup, mountBoard} from './board.js';
 import {roomMarkup, mountRoom, inspectNode, attachRooms, extendForm,reviewExtras} from './rooms.js';
+import {enhanceUI, initThemeSwitcher} from './ui-kit.js';
 let view=null;
 const stages = [
   { id: "overview", title: "调度看板", summary: "" },
@@ -198,15 +199,16 @@ function approvedJobs(detail = state.detail) {
   return successfulJobs(detail).filter((job) => latestReview(job.id, detail)?.status === "approved");
 }
 
+const navIcons={overview:'layout-dashboard',office:'building-2',sourcing:'globe',studio:'clapperboard',analytics:'bar-chart-3'};
 function renderNavigation() {
   const current=owner[state.stage]||state.stage;
-  document.querySelector('#stage-nav').innerHTML=mainNav.map(id=>`<button type="button" data-action="stage" data-stage="${id}" ${current===id?'aria-current="page"':''}>${stageFor(id).title}</button>`).join('');
+  document.querySelector('#stage-nav').innerHTML=mainNav.map(id=>`<button type="button" data-action="stage" data-stage="${id}" ${current===id?'aria-current="page"':''}><i data-lucide="${navIcons[id]||'circle'}" class="kai-ico"></i>${stageFor(id).title}</button>`).join('');
   document.querySelector('#projects').innerHTML=state.projects.map(item=>option(String(item.id),item.name,state.projectId)).join('')||'<option>暂无项目</option>';
 }
 function renderWelcome(){
-  return `<section class="welcome"><small>CAPTAIN / PROJECT ARCHIVE</small><h1>项目档案</h1><p>从商品资料、市场和语言开始，输入首个项目后即可调度数字员工。</p>
+  return `<section class="welcome"><small><i data-lucide="sparkles" class="kai-ico-sm"></i> KAI WORKBENCH / PROJECT ARCHIVE</small><h1>凯学长工作台 · 项目档案</h1><p>从商品资料、市场和语言开始，输入首个项目后即可调度数字员工。</p>
     ${state.capture?'<p>浏览器已带来一个选品样本。创建项目后，可核对并导入。</p>':''}
-    <button class="button primary" data-action="new-project">＋ 新建项目</button></section>`;
+    <button class="button primary" data-action="new-project"><i data-lucide="plus" class="kai-ico"></i> 新建项目</button></section>`;
 }
 function renderOverview(){return boardMarkup();}
 function renderAssets(detail) {
@@ -682,6 +684,7 @@ function render(){
   updateReviewPreview();
   reviewExtras(context);
   updateBusyForms();
+  enhanceUI(workspace,state);
 }
 Object.defineProperty(window,'workbenchGraphics',{get:()=>view?.diagnostics||null});
 attachRooms(workspace,context);
@@ -1141,5 +1144,6 @@ function schedule(){
   const active=['running','queued','video'].includes(state.detail?.factory?.run?.status);
   setTimeout(async()=>{await poll();schedule();},active?750:4000);
 }
+initThemeSwitcher();
 schedule();
 bootstrap();

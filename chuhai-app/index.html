@@ -1,29 +1,49 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="kai">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#05070b">
-  <title>数字员工 · 出海工作台</title>
+  <meta name="theme-color" content="#05080f">
+  <title>凯学长工作台 · 在线演示</title>
   <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="vendor/daisyui.css">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="cockpit.css">
   <link rel="stylesheet" href="rooms.css">
   <link rel="stylesheet" href="production.css">
+  <link rel="stylesheet" href="kai-theme.css">
   <style>#replay-toggle,#studio-ref,#replay-research,[data-ref-sample]{display:none!important}</style>
 </head>
 <body>
   <a class="skip-link" href="#content">跳到工作区</a>
   <header class="workbench-bar">
-    <a class="wordmark" href="./" aria-label="数字员工工作台首页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"><path d="M2 17h19l-4 4H7zM5 14h6V3l-6 11zM15 6v8h5z"/></svg>船长工作台</a>
+    <a class="wordmark" href="./" aria-label="凯学长工作台首页">
+      <svg class="kai-logo" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="kai-g" x1="4" y1="3" x2="28" y2="29" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#f7e38c"/>
+            <stop offset="55%" stop-color="#f0c85a"/>
+            <stop offset="100%" stop-color="#6ce5ff"/>
+          </linearGradient>
+        </defs>
+        <rect x="2" y="2" width="28" height="28" rx="8" fill="#101827" stroke="url(#kai-g)" stroke-width="1.8"/>
+        <path d="M10.5 9V23M10.5 16L20.5 9M14.5 13.4L21.5 23" stroke="url(#kai-g)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-text">凯学长工作台</span>
+      <span class="brand-badge badge badge-xs">AI STUDIO</span>
+    </a>
     <nav id="stage-nav" aria-label="工作区"></nav>
-    <div class="project-select"><select id="projects" aria-label="切换项目"></select><button id="new-project" type="button" aria-label="新建项目" title="新建项目">＋</button></div>
+    <div class="project-select">
+      <select id="projects" aria-label="切换项目"></select>
+      <button id="new-project" type="button" aria-label="新建项目" title="新建项目"><i data-lucide="plus" class="kai-ico"></i></button>
+    </div>
     <span id="connection">连接中</span>
-    <button class="operate" type="button" data-action="stage" data-stage="runs">▶ 运行工作流</button>
-    <button id="fullscreen" class="tool-button" title="全屏看板" aria-label="全屏看板" type="button"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M2 6V2H6M10 2H14V6M2 10V14H6M10 14H14V10"/></svg></button>
+    <button class="operate" type="button" data-action="stage" data-stage="runs"><i data-lucide="play" class="kai-ico-sm"></i> 运行工作流</button>
+    <button id="theme-cycle" class="tool-button" type="button" aria-label="切换主题配色" title="切换主题配色"><span class="theme-swatch" aria-hidden="true"></span><span class="theme-label">琥珀金</span></button>
+    <button id="fullscreen" class="tool-button" title="全屏看板" aria-label="全屏看板" type="button"><i data-lucide="maximize-2" class="kai-ico"></i></button>
   </header>
   <main id="content" tabindex="-1">
-    <div id="workspace" class="workspace" aria-busy="true"><div class="loading-region" role="status">正在连接本机工作台…</div></div>
+    <div id="workspace" class="workspace" aria-busy="true"><div class="loading-region" role="status">正在连接凯学长工作台…</div></div>
   </main>
   <dialog id="inspector" aria-label="节点详情"></dialog>
   <dialog id="project-dialog" aria-labelledby="project-dialog-title">
@@ -48,7 +68,11 @@
     </form>
   </dialog>
   <div id="notification" class="notification" role="status" aria-live="polite" hidden></div>
-  <script src="demo-data.js"></script><script src="demo.js"></script><script type="module" src="app.js"></script>
-  <div style="position:fixed;left:50%;transform:translateX(-50%);top:0;white-space:nowrap;z-index:9999;font:11px/1.6 sans-serif;color:#fff;background:rgba(0,0,0,.7);padding:1px 8px;border-radius:8px;pointer-events:none">在线演示 · 示例数据 · 只读</div>
+  <script src="vendor/lucide.min.js"></script>
+  <script src="vendor/chart.umd.min.js"></script>
+  <script src="demo-data.js"></script>
+  <script src="demo.js"></script>
+  <script type="module" src="app.js"></script>
+  <div style="position:fixed;right:14px;bottom:44px;white-space:nowrap;z-index:9999;font:11px/1.6 sans-serif;color:#dbe4f3;background:rgba(10,16,28,.86);border:1px solid rgba(148,163,184,.28);backdrop-filter:blur(8px);padding:2px 10px;border-radius:999px;pointer-events:none">在线演示 · 示例数据 · 只读</div>
 </body>
 </html>

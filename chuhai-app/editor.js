@@ -27,7 +27,7 @@ export function editorMarkup(ctx){
  <div class="actions">${nav('studio','创作仓库')+nav('script','脚本')+nav('languages','多语言')+nav('library','内容库')}</div></div>
  <form id="cut-form" class="cut-grid">
  <section class="panel cut-view">
-  <div class="panel-title"><h2>素材预览</h2><span id="cut-position" class="mono"></span></div>
+  <div class="panel-title"><h2><i data-lucide="monitor-play" class="kai-ico-md"></i> 素材预览</h2><span id="cut-position" class="mono"></span></div>
   <div id="cut-screen"></div><p id="cut-duration" class="help"></p>
   <div class="actions">${ctrl('play','播放这段')+ctrl('sample','试听口播')}</div><audio id="cut-audio" controls hidden></audio>
   <div class="cut-import">
@@ -38,7 +38,7 @@ export function editorMarkup(ctx){
   </div>
  </section>
  <section class="panel cut-sequence">
-  <div class="panel-title"><h2>镜头顺序</h2><strong class="mono" id="cut-total"></strong></div>
+  <div class="panel-title"><h2><i data-lucide="scissors" class="kai-ico-md"></i> 镜头顺序</h2><strong class="mono" id="cut-total"></strong></div>
   <div class="cut-row"><select aria-label="分镜来源" name="script"><option value="original">当前脚本</option>${more}<option value="blank">空白分镜</option></select>${ctrl('load','载入分镜')}</div>
   <p id="cut-source-msg" class="help"></p>
   <div id="cut-ruler"></div><div id="cut-clips"></div>
@@ -47,7 +47,7 @@ export function editorMarkup(ctx){
  </section>
  <section class="stack cut-options">
   <section class="panel">
-   <div class="panel-title"><h2>开场对照</h2><strong id="cut-count"></strong></div>
+   <div class="panel-title"><h2><i data-lucide="split" class="kai-ico-md"></i> 开场对照</h2><strong id="cut-count"></strong></div>
    <p class="help">A 版使用第 1 段。每增加一行，就多输出一条独立成片。</p>
    <label>其他开场（最多 4 条）<textarea name="alternatives" rows="3" placeholder="每行一句，尽量与第一段时长匹配"></textarea></label>
    <div id="cut-suggestions"></div>

@@ -23,10 +23,10 @@ const pos=(x,y)=>`left:${100*x/W}%;top:${100*y/H}%`;
 const number=i=>(i+1).toString().padStart(2,'0');
 export function officeMarkup(){
  return `<section class="office-shell">
- <div class="office-top"><span>CAPTAIN OFFICE <i>/</i> 船长指挥部</span><strong>点击工位进入工作台，点击下方姓名查看该员工的任务。</strong><button data-desk="jev" id="focus-desk">当前任务</button><button data-action="stage" data-stage="overview">调度看板 ↗</button></div>
+ <div class="office-top"><span><i data-lucide="shield-check" class="kai-ico"></i> KAI OFFICE <i>/</i> 凯学长指挥部</span><strong>点击工位进入工作台，点击下方姓名查看该员工的任务。</strong><button data-desk="jev" id="focus-desk">当前任务</button><button data-action="stage" data-stage="overview">调度看板 ↗</button></div>
  <div class="office-scroll"><div class="office-room">
  <canvas class="office-world" aria-label="数字员工三维办公室"></canvas>
- <div class="command-sign" style="${pos(740,28)}">CAPTAIN / COMMAND</div>
+ <div class="command-sign" style="${pos(740,28)}">KAI / COMMAND</div>
  ${groups.map(([name,x,y,tint])=>`<div class="pod-label" style="${pos(x,y+50)};--pod:${cssColor(tint)}">${name}</div>`).join('')}
  <div class="office-poster" style="${pos(52,48)}"><b>项目任务</b><strong id="work-count">0</strong><small>调度决策</small></div>
  <div class="office-poster poster2" style="${pos(196,48)}"><b>创作仓库</b><strong id="work-videos">0</strong><small>已归档成片</small></div>
