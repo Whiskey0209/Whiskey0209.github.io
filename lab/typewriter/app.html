@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Vintage Typewriter</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <style>
+      body {
+        font-family: 'Courier Prime', monospace;
+        background-color: #1c1917; /* stone-900 */
+        overflow: hidden; /* Prevent body scroll, handle in app */
+        touch-action: manipulation;
+      }
+      /* Custom scrollbar for webkit */
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: rgba(0, 0, 0, 0.2);
+        border-radius: 3px;
+      }
+      .typewriter-cursor::after {
+        content: '|';
+        animation: blink 1s step-start infinite;
+      }
+      @keyframes blink {
+        50% { opacity: 0; }
+      }
+      .paper-shadow {
+        box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.5), inset 0 0 40px rgba(0,0,0,0.05);
+      }
+      .key-shadow {
+        box-shadow: 0 4px 0 #999, 0 5px 5px rgba(0,0,0,0.3);
+        transition: all 0.1s ease;
+      }
+      .key-shadow:active, .key-active {
+        box-shadow: 0 1px 0 #999, 0 2px 2px rgba(0,0,0,0.3);
+        transform: translateY(3px);
+      }
+    </style>
+  
+
+<meta name="robots" content="noindex"><link rel="stylesheet" href="./tw.css">  <script type="module" crossorigin src="./assets/app-CdtHykJZ.js"></script>
+</head>
+  <body>
+    <div id="root"></div>
+    </body>
+</html>

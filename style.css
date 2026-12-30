@@ -76,3 +76,10 @@ figure.shot figcaption{color:var(--paper);opacity:.75;font-size:12px;padding:10p
 @media(max-width:520px){.w{padding:0 18px}.panel{padding:22px 16px 24px}.pair{grid-template-columns:1fr}.about{padding:22px 18px}.copy{flex-wrap:wrap}}
 nav ul.sub li:first-child{border-bottom:0}nav ul.sub li:nth-child(3){border-bottom:2px solid var(--hot)}
 .lost{min-height:calc(100vh - 300px)}
+/* 分类项目页 */
+nav ul.cats li:first-child{border-bottom:0}
+.panel+.panel{margin-top:22px}
+.cards.grid3 .card,.cards.grid3 .card:nth-child(-n+2){grid-column:span 2}
+.noshot{aspect-ratio:8/5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1px dashed var(--line);color:var(--mute);font:700 18px var(--serif);text-align:center;padding:10px}
+.noshot small{font:12px/1.6 -apple-system,"PingFang SC",sans-serif}
+@media(max-width:900px){nav ul.cats{display:none}.cards.grid3 .card,.cards.grid3 .card:nth-child(-n+2),.cards.grid3 .card:first-child{grid-column:span 1}}
