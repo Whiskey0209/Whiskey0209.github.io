@@ -1,32 +1,21 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>JD Data Crawler Dashboard</title>
-    
-    <style>
-      /* Custom scrollbar for better aesthetics */
-      ::-webkit-scrollbar {
-        width: 8px;
-        height: 8px;
-      }
-      ::-webkit-scrollbar-track {
-        background: #f1f5f9; 
-      }
-      ::-webkit-scrollbar-thumb {
-        background: #cbd5e1; 
-        border-radius: 4px;
-      }
-      ::-webkit-scrollbar-thumb:hover {
-        background: #94a3b8; 
-      }
-    </style>
-  
-
-<meta name="robots" content="noindex"><link rel="stylesheet" href="./tw.css">  <script type="module" crossorigin src="./assets/app-TZsQnLfY.js"></script>
-</head>
-  <body class="bg-slate-50 text-slate-900 font-sans antialiased">
-    <div id="root"></div>
-  </body>
-</html>
+<!doctype html>
+<html lang="zh-CN"><head><link rel="icon" href="data:,">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>京东商品数据分析看板</title>  <script type="module" crossorigin src="./assets/index-D_oGvV04.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BqvgDh_q.css">
+</head><body>
+<header><div class="wrap bar"><h1><svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#d83132"/><path d="M11 29v-9m9 9V10m9 19V15" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>京东商品数据分析看板</h1>
+<button id="csv"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/></svg>导出 CSV</button></div></header>
+<main class="wrap">
+<div class="intro"><div><p class="kicker">PRODUCT SNAPSHOT</p><h2>电脑与书包</h2></div><p class="muted">项目内置清单 · 未记录采集日期</p></div>
+<div id="totals"></div>
+<nav aria-label="切换视图"><button id="charts" aria-pressed="true">品类对比</button><button id="rows" aria-pressed="false">商品清单</button></nav>
+<section id="graphs"></section>
+<section id="table" hidden>
+<div class="controls"><div role="group" aria-label="选择品类"><button data-filter="全部" aria-pressed="true">全部</button><button data-filter="电脑" aria-pressed="false">电脑</button><button data-filter="书包" aria-pressed="false">书包</button></div>
+<input type="search" placeholder="搜索名称、品牌、SKU 或店铺" aria-label="搜索商品"><label>排序 <select aria-label="排序"><option value="default">原始顺序</option><option value="low">价格从低到高</option><option value="high">价格从高到低</option><option value="reviews">评价从多到少</option></select></label>
+<span id="count" aria-live="polite"></span></div>
+<table><thead><tr><th>商品名称</th><th>价格</th><th>累计评价</th><th>店铺</th></tr></thead><tbody></tbody></table>
+<p hidden id="empty">没有匹配的商品，换个关键词试试。</p></section>
+<footer>价格与累计评价取自清单中的记录，实际状态以商品页为准。部分链接可能需要登录或已失效。</footer>
+</main></body></html>
