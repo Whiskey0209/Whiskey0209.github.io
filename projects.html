@@ -7,15 +7,40 @@
 <meta name="description" content="凯学长的小项目，按游戏、工具、生活、相机分类。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2310261f'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23e4572e'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
+<style id="catalog-styles">
+/* Only the full catalog uses this layout. */
+nav ul.cats a{display:block;padding:8px 0}
+nav ul.cats a:hover,.head a:hover{color:var(--hot)}
+.panel{scroll-margin-top:14px}
+.card:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.card img{background:var(--paper)}
+.head a{font-size:12px;color:#edddbe;white-space:nowrap}
+@media(min-width:901px){
+  .panel .cards.grid3 a.card{grid-column:span 3}
+  #life .cards.grid3 a.card:nth-child(n+3){grid-column:span 2}
+}
+@media(max-width:900px){
+  nav{flex-wrap:wrap;row-gap:12px;padding-bottom:12px}
+  nav ul.cats{display:grid;order:3;width:100%;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  nav ul.cats a{text-align:center;line-height:24px;padding:8px 0;border:1px solid var(--line);border-radius:3px;background:var(--card)}
+  .dhead{padding:10px 0 19px}
+  .dhead h1{margin-top:8px}
+  .dhead p{font-size:15px}
+}
+@media(min-width:521px) and (max-width:900px){
+  #life .cards.grid3 a.card:last-child{grid-column:1/-1}
+}
+@media(max-width:370px){nav .btn{padding:9px 12px}.panel{padding:18px 11px 20px}.w{padding:0 13px}}
+</style>
 </head>
 <body>
 <div class="w">
-<nav><a class="logo" href="./">凯学长<i>.</i><small>AI INDIE BUILDER</small></a>
+<nav id="catalog" aria-label="项目分类"><a class="logo" href="./">凯学长<i>.</i><small>AI INDIE BUILDER</small></a>
 <ul class="cats"><li><a href="#games">游戏</a></li><li><a href="#tools">工具</a></li><li><a href="#life">生活</a></li><li><a href="#camera">相机</a></li></ul>
 <a class="btn" href="./">← 回首页</a></nav>
-<div class="dhead"><h1>全部项目</h1><p>用 AI 做的小东西，按类目放在这里。标“示例”的是演示版：不调用 AI，结果是预置内容。</p></div>
+<div class="dhead"><h1>全部项目</h1><p>15 个项目，可直接试玩或查看示例。</p></div>
 <div class="panel" id="games">
- <div class="head"><h2>游戏</h2><p>4 个项目</p></div>
+ <div class="head"><h2>游戏</h2><p>4 个项目　<a href="#catalog">回顶部 ↑</a></p></div>
  <div class="cards grid3">
   <a class="card" href="lab/compound-life/"><img src="img/lab/compound-life.jpg" width="800" height="500" loading="lazy" alt="复利人生2026界面"><span>可玩</span><h3>复利人生2026 <b>↗</b></h3><p>经营、投资、置业的放置经营手游，复刻练习</p></a>
   <a class="card" href="lab/tempo-strike/"><img src="img/lab/tempo-strike.jpg" width="800" height="500" loading="lazy" alt="光剑游戏界面"><span>可玩 · 示例改编</span><h3>光剑游戏 <b>↗</b></h3><p>跟着节拍挥动光剑，击中红蓝星芒</p></a>
@@ -24,7 +49,7 @@
  </div>
 </div>
 <div class="panel" id="tools">
- <div class="head"><h2>工具</h2><p>4 个项目</p></div>
+ <div class="head"><h2>工具</h2><p>4 个项目　<a href="#catalog">回顶部 ↑</a></p></div>
  <div class="cards grid3">
   <a class="card" href="lab/jd-dashboard/"><img src="img/lab/jd-dashboard.jpg" width="800" height="500" loading="lazy" alt="京东商品数据分析看板界面"><span>商品快照</span><h3>京东商品数据分析看板 <b>↗</b></h3><p>对比 30 款商品的价格和累计评价，支持筛选与导出</p></a>
   <a class="card" href="lab/tender-demo/"><img src="img/lab/tender-demo.jpg" width="800" height="500" loading="lazy" alt="招投标信息助手界面"><span>示例数据</span><h3>招投标信息助手 <b>↗</b></h3><p>按地区、单位、关键词整理招投标公告的界面演示</p></a>
@@ -33,7 +58,7 @@
  </div>
 </div>
 <div class="panel" id="life">
- <div class="head"><h2>生活</h2><p>5 个项目</p></div>
+ <div class="head"><h2>生活</h2><p>5 个项目　<a href="#catalog">回顶部 ↑</a></p></div>
  <div class="cards grid3">
   <a class="card" href="lab/zenith/"><img src="img/lab/zenith.jpg" width="800" height="500" loading="lazy" alt="个人成长操作系统 Zenith界面"><span>示例分析</span><h3>个人成长操作系统 Zenith <b>↗</b></h3><p>愿景、计划、执行、复盘、系统五层记录</p></a>
   <a class="card" href="lab/xihe/"><img src="img/lab/xihe.jpg" width="800" height="500" loading="lazy" alt="喜合备婚助手界面"><span>示例数据</span><h3>喜合备婚助手 <b>↗</b></h3><p>备婚清单、账本、试纱与问答</p></a>
@@ -43,7 +68,7 @@
  </div>
 </div>
 <div class="panel" id="camera">
- <div class="head"><h2>相机</h2><p>2 个项目</p></div>
+ <div class="head"><h2>相机</h2><p>2 个项目　<a href="#catalog">回顶部 ↑</a></p></div>
  <div class="cards grid3">
   <a class="card" href="lab/retro-booth/"><img src="img/lab/retro-booth.jpg" width="800" height="500" loading="lazy" alt="复古大头贴相机界面"><span>可玩 · 需摄像头</span><h3>复古大头贴相机 <b>↗</b></h3><p>选版式、连拍、调色、换相框、存图</p></a>
   <a class="card" href="lab/instant-id/"><img src="img/lab/instant-id.jpg" width="800" height="500" loading="lazy" alt="拍立得证件照相机界面"><span>本机滤镜</span><h3>拍立得证件照相机 <b>↗</b></h3><p>选一张照片，出一张拍立得或 3:4 证件照</p></a>
