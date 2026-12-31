@@ -1,0 +1,4 @@
+Gemini Slingshot · static interactive demo
+Based on the AI Studio example provided under the Apache License, Version 2.0. See LICENSE.txt.
+Changes for the personal site include optional camera access, mouse and touch controls, a responsive HUD, and removal of online screenshot analysis.
+Hand tracking uses MediaPipe Tasks Vision 0.10.9, Apache-2.0.

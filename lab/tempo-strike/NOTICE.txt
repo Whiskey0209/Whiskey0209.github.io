@@ -1,0 +1,4 @@
+Tempo Strike · static interactive demo
+Original demo by @ammaar (https://x.com/ammaar), provided under the Apache License, Version 2.0. See LICENSE.txt.
+Changes for the personal site include optional camera access, mouse and touch controls, localized screens, local timing, and removal of the external audio track and remote environment.
+Hand tracking uses MediaPipe Tasks Vision 0.10.9, Apache-2.0.
